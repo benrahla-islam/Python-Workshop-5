@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Account Overview</h2>
+<p>Owner: {{ account.owner }}</p>
+<p>Current Balance: <strong>${{ account.balance }}</strong></p>
+
+<h3>Actions</h3>
+<form action="/deposit" method="POST">
+    <input type="number" name="amount" placeholder="Amount to deposit" required>
+    <button type="submit">Deposit</button>
+</form>
+
+<h3>Transaction History</h3>
+<ul>
+    {% for transaction in account.transactions %}
+        <li>{{ transaction }}</li>
+    {% else %}
+        <li>No transactions yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
